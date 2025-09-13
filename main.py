@@ -1,4 +1,5 @@
 import pygame
+import sys
 from constants import *
 from player import *
 from asteroid import *
@@ -28,10 +29,12 @@ def main():
                 return
         screen.fill("black")
         updatable.update(dt)
+        for obj in asteroids:
+            if obj.collision_check(player):
+                print("Game over!")
+                sys.exit()
         for obj in drawable:
             obj.draw(screen)
-        #player.update(dt)
-        #player.draw(screen)
         pygame.display.flip()
         dt = clock.tick(60) / 1000
 
